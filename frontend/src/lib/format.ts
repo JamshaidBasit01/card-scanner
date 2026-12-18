@@ -16,4 +16,3 @@ export const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(undefin
 export const displayName = (c: Card) => c.full_name || c.company || "Unnamed card";
 export const initials = (c: Card) =>
   displayName(c).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?";
-export const readerName = (c: Card) => (c.extractor || "").split(":")[0] || "unknown";

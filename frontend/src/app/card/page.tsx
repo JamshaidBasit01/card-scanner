@@ -6,7 +6,7 @@ import CardEditor from "@/components/CardEditor";
 import Icon, { type IconName } from "@/components/Icon";
 import { useToast } from "@/components/Toast";
 import { api, url } from "@/lib/api";
-import { displayName, fmtDate, hrefFor, initials, readerName, tagFor } from "@/lib/format";
+import { displayName, fmtDate, hrefFor, initials, tagFor } from "@/lib/format";
 import type { Card, Kind } from "@/lib/types";
 
 const GROUPS: [string, IconName, Kind][] = [
@@ -104,7 +104,6 @@ function CardView() {
 
           <div className="badges">
             <span className={`pill ${pct >= 80 ? "ok" : ""}`}>{pct}% complete</span>
-            <span className="pill acc">Read by {readerName(card)}</span>
             <span className="pill">Saved {fmtDate(card.created_at)}</span>
           </div>
 

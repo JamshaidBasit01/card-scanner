@@ -6,7 +6,19 @@ import { api, upload } from "@/lib/api";
 import type { Card, Health } from "@/lib/types";
 
 const MAX_MB = 10;
-const STEPS = ["Upload", "Read with AI", "Save to database"];
+const STEPS = ["Upload", "Extract details", "Save to database"];
+
+const GENERIC = "We couldn't read this card right now. Please try again in a moment.";
+// Keeps technical provider details off the screen (the original message stays in the browser console).
+function friendly(msg: string): string {
+  if (!msg) return GENERIC;
+  if (/no ai key|not configured/i.test(msg)) return "Card scanning is not available right now. Please contact your administrator.";
+  if (/api error|gemini|claude|openai|anthropic|google|credit|quota|api key|could not read this card|unavailable/i.test(msg)) {
+    console.error(msg);
+    return GENERIC;
+  }
+  return msg;
+}
 
 export default function ScanPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -66,7 +78,7 @@ export default function ScanPage() {
       setStep(3); setDone(true); setCard(result);
     } catch (e) {
       setStep(0);
-      setError(e instanceof Error ? e.message : "Something went wrong.");
+      setError(friendly(e instanceof Error ? e.message : ""));
     } finally {
       setBusy(false);
     }
@@ -79,17 +91,14 @@ export default function ScanPage() {
       <section className="hero">
         <h1>Scan a visiting card. Keep the contact.</h1>
         <p className="lede">
-          Upload a photo of any business card. AI reads every detail, saves it to your database, and you can open it anytime.
+          Upload a photo of any business card. Every detail is captured, saved to your database, and ready to open anytime.
         </p>
       </section>
 
       {noKey && (
         <div className="notice" role="alert">
           <Icon name="alert" />
-          <div>
-            No AI key is set yet. Add <code>ANTHROPIC_API_KEY</code> (or <code>OPENAI_API_KEY</code> / <code>GEMINI_API_KEY</code>) to
-            your <code>.env</code> file and restart the server.
-          </div>
+          <div>Card scanning is not available right now. Please contact your administrator.</div>
         </div>
       )}
 

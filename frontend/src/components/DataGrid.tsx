@@ -1,4 +1,8 @@
-export default function DataGrid({ columns, rows }: { columns: string[]; rows: unknown[][] }) {
+export default function DataGrid({ columns: allColumns, rows: allRows }: { columns: string[]; rows: unknown[][] }) {
+  // the "extractor" column stores the provider name, so it is not shown
+  const keep = allColumns.map((_, i) => i).filter((i) => allColumns[i] !== "extractor");
+  const columns = keep.map((i) => allColumns[i]);
+  const rows = allRows.map((r) => keep.map((i) => r[i]));
   return (
     <table className="data">
       <thead>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Icon, { type IconName } from "@/components/Icon";
 import { api, url } from "@/lib/api";
-import { displayName, firstOf, fmtDate, readerName } from "@/lib/format";
+import { displayName, firstOf, fmtDate } from "@/lib/format";
 import type { Card, CardList, Stats } from "@/lib/types";
 
 const PAGE = 24;
@@ -30,7 +30,7 @@ function Tile({ c }: { c: Card }) {
           <Line icon="globe" text={firstOf(c, "website")?.replace(/^https?:\/\//, "")} />
         </div>
         <div className="row">
-          <span className="muted small">{fmtDate(c.created_at)} · {readerName(c)}</span>
+          <span className="muted small">{fmtDate(c.created_at)}</span>
           <Link className="btn sm primary" href={`/card/?id=${c.id}`}>Show</Link>
         </div>
       </div>
